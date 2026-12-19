@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Fresh Mart</title>
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        🛒 <span>Fresh Mart</span>
+    </a>
+
+    <div class="header-right">
+        <a href="wishlist.html" class="header-link">❤️ Wishlist</a>
+        <a href="cart.html" class="header-link">🛒 Cart</a>
+        <a href="profile.html" class="header-link">👤 Profile</a>
+        <a href="login.html" class="header-link">🔑 Login</a>
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="index.html#categories"><i class="fa-solid fa-list"></i> Categories</a>
+    <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+    <a href="profile.html" class="active"><i class="fa-solid fa-user"></i> Profile</a>
+</nav>
+
+<main class="main-content">
+    <div class="profile-container">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile" class="profile-img">
+
+        <h2>My Profile</h2>
+
+        <div class="details">
+            <p><i class="fa-solid fa-user"></i> <strong>Name :</strong> Guest</p>
+            <p><i class="fa-solid fa-envelope"></i> <strong>Email :</strong> —</p>
+            <p><i class="fa-solid fa-phone"></i> <strong>Phone :</strong> —</p>
+            <p><i class="fa-solid fa-location-dot"></i> <strong>Address :</strong> —</p>
+        </div>
+
+        <hr>
+
+        <div class="summary">
+            <div class="card">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <h3>Cart Items</h3>
+                <span id="cart-count">0</span>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-box"></i>
+                <h3>My Orders</h3>
+                <span>0</span>
+                <a href="track-order.html" class="track-btn">Track Order</a>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="index.html" class="home-btn">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+            <a href="login.html" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-box">
+        <div>
+            <h3>🛒 Fresh Mart</h3>
+            <p>Fresh • Healthy • Affordable</p>
+        </div>
+        <div>
+            <h3>📞 Contact</h3>
+            <p>+91 98765 43210</p>
+        </div>
+        <div>
+            <h3>📧 Email</h3>
+            <p>freshmart@gmail.com</p>
+        </div>
+        <div>
+            <h3>📍 Address</h3>
+            <p>Villupuram, Tamil Nadu</p>
+        </div>
+    </div>
+    <hr>
+    <p>© 2026 Fresh Mart. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

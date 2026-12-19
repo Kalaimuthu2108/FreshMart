@@ -1,0 +1,242 @@
+[
+  {
+    "name": "Apple",
+    "category": "Fruits",
+    "price": 40,
+    "image": "https://img.magnific.com/free-photo/front-view-fresh-red-apples-dark-background-color-tree-mellow-ripe-vitamine-apple-pear-juice-food-diet_140725-158134.jpg?semt=ais_hybrid&w=740&q=80"
+  },
+  {
+    "name": "Banana",
+    "category": "Fruits",
+    "price": 20,
+    "image": "https://www.bbassets.com/media/uploads/p/l/60000053_9-fresho-banana-poovan.jpg"
+  },
+  {
+    "name": "Mango",
+    "category": "Fruits",
+    "price": 80,
+    "image": "https://media.istockphoto.com/id/1486675485/photo/ripe-and-juicy-delicious-mango-on-a-black-wooden-table.jpg?s=612x612&w=0&k=20&c=9M0gNzgjYIA4I-ySFtKpClX1cpLE0O3licaHV5RKNyM="
+  },
+  {
+    "name": "Grapes",
+    "category": "Fruits",
+    "price": 90,
+    "image": "https://healthyfamilyproject.com/wp-content/uploads/2020/05/Grapes-background.jpg"
+  },
+  {
+    "name": "Orange",
+    "category": "Fruits",
+    "price": 60,
+    "image": "https://media.post.rvohealth.io/wp-content/uploads/sites/3/2020/02/272782_2200-732x549.jpg"
+  },
+  {
+    "name": "Watermelon",
+    "category": "Fruits",
+    "price": 35,
+    "image": "https://www.bbassets.com/media/uploads/p/l/10000207_26-fresho-watermelon-small.jpg"
+  },
+  {
+    "name": "Pineapple",
+    "category": "Fruits",
+    "price": 50,
+    "image": "https://png.pngtree.com/png-clipart/20250123/original/pngtree-fresh-pineapple-with-slices-and-splash-of-juice-in-photorealistic-detail-png-image_20269263.png"
+  },
+  {
+    "name": "Strawberry",
+    "category": "Fruits",
+    "price": 120,
+    "image": "https://im.pluckk.in/unsafe/1920x0/uploads/30300-2.png"
+  },
+  {
+    "name": "Tomato",
+    "category": "Vegetables",
+    "price": 30,
+    "image": "https://foodcare.in/cdn/shop/files/tomatoes-canva.webp?v=1768271474"
+  },
+  {
+    "name": "Potato",
+    "category": "Vegetables",
+    "price": 40,
+    "image": "https://cdn.zeptonow.com/production/ik-seo/cms/product_variant/8d987d14-80ad-407a-9424-3fda999e1556/Potato.jpeg"
+  },
+  {
+    "name": "Onion",
+    "category": "Vegetables",
+    "price": 35,
+    "image": "https://www.bbassets.com/media/uploads/p/l/40023472_7-fresho-onion-organically-grown.jpg"
+  },
+  {
+    "name": "Carrot",
+    "category": "Vegetables",
+    "price": 50,
+    "image": "https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789"
+  },
+  {
+    "name": "Cabbage",
+    "category": "Vegetables",
+    "price": 25,
+    "image": "https://www.bbassets.com/media/uploads/p/l/10000066_28-fresho-cabbage.jpg"
+  },
+  {
+    "name": "Cauliflower",
+    "category": "Vegetables",
+    "price": 40,
+    "image": "https://m.media-amazon.com/images/I/91EdPVzD99L.jpg"
+  },
+  {
+    "name": "Brinjal",
+    "category": "Vegetables",
+    "price": 45,
+    "image": "https://www.bbassets.com/media/uploads/p/l/10000058_22-fresho-brinjal-varikatri.jpg"
+  },
+  {
+    "name": "Beans",
+    "category": "Vegetables",
+    "price": 60,
+    "image": "https://www.bbassets.com/media/uploads/p/l/10000042_45-fresho-beans-french-ring.jpg"
+  },
+  {
+    "name": "Milk",
+    "category": "Dairy",
+    "price": 35,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1FnbrVcQAiV56w9pderlIUPNC85-6nMdruI_wnatHg2aJLu6-6IdZUGOR&s=10"
+  },
+  {
+    "name": "Curd",
+    "category": "Dairy",
+    "price": 40,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRW3PlIxE8eKDDdJhK9O1xQv_745ITwGdUX9e9gKtnPFQ&s=10"
+  },
+  {
+    "name": "Butter",
+    "category": "Dairy",
+    "price": 60,
+    "image": "https://kitchenaid.com.au/cdn/shop/articles/Blog_Images.png?v=1764633008"
+  },
+  {
+    "name": "Cheese",
+    "category": "Dairy",
+    "price": 90,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeyGEZNRnhUC1d7jlSMx-XgsmMPaucziIbCAQno1m4QA&s=10"
+  },
+  {
+    "name": "Paneer",
+    "category": "Dairy",
+    "price": 80,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVm9lxyHRh7nJauOFPrVWrsxu1T1ka3mkqKqbsAsAwFQ&s=10"
+  },
+  {
+    "name": "Ghee",
+    "category": "Dairy",
+    "price": 250,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5QdRzTVpmiyOqzU1qQ7vL6pVvAspM8upq3QgugVvp_w&s=10"
+  },
+  {
+    "name": "Yogurt",
+    "category": "Dairy",
+    "price": 50,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6t4VMHULoIvZGuPt2LBsKPnUwi5EPDEFRZH-4Wk0fAw&s=10"
+  },
+  {
+    "name": "Cream",
+    "category": "Dairy",
+    "price": 70,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaXevMOBdjLovkulglUchFykbZFnn5P5QYnIz4vTYXAg&s=10"
+  },
+  {
+    "name": "Bread",
+    "category": "Bakery",
+    "price": 45,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_sb7YZyRR7eojX8jeilrU5YfTr-dKKT1kvte4lhwIZA&s=10"
+  },
+  {
+    "name": "Bun",
+    "category": "Bakery",
+    "price": 30,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-_SiSEmI6s8DPtS4CZrRSSpauSXutLlRYF334aroR-g&s=10"
+  },
+  {
+    "name": "Cake",
+    "category": "Bakery",
+    "price": 120,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCmGLvEfbIExX338hqAh8MgQRWEdg_uGrjxXoLSugONA&s=10"
+  },
+  {
+    "name": "Cookies",
+    "category": "Bakery",
+    "price": 60,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvxMpIwDT8o5u-yLl2bGcJ01hs1mKj8gLR4dtAZ_6ksA&s=10"
+  },
+  {
+    "name": "Muffin",
+    "category": "Bakery",
+    "price": 50,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_QppWeKOgDVtIN_rUXVTtJrRJboq_R4LZ-tR0N10eYw&s=10"
+  },
+  {
+    "name": "Donut",
+    "category": "Bakery",
+    "price": 40,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhd4HVpk7j13h3S6zEK-JIqFDZ3CQneW4Exot2VuI1zg&s=10"
+  },
+  {
+    "name": "Croissant",
+    "category": "Bakery",
+    "price": 80,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzUtEMDcyJ8eCPaoFD16_6NRHN5YMNNBmCLGCVzUH0Gw&s=10"
+  },
+  {
+    "name": "Pizza Base",
+    "category": "Bakery",
+    "price": 70,
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUQWXMv9NP7HmyUYX58mgbGCxdaFdY1seSy8ppEzuGMA&s=10"
+  },
+  {
+    "name": "Rice",
+    "category": "Grocery",
+    "price": 60,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Basmati_Rice_Bag_(49906485468).jpg?width=400"
+  },
+  {
+    "name": "Wheat Flour",
+    "category": "Grocery",
+    "price": 50,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wheat_flour.jpg?width=400"
+  },
+  {
+    "name": "Sugar",
+    "category": "Grocery",
+    "price": 45,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sugar_White.jpg?width=400"
+  },
+  {
+    "name": "Salt",
+    "category": "Grocery",
+    "price": 20,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Table_Salt.jpg?width=400"
+  },
+  {
+    "name": "Cooking Oil",
+    "category": "Grocery",
+    "price": 140,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cooking_oil.jpg?width=400"
+  },
+  {
+    "name": "Toor Dal",
+    "category": "Grocery",
+    "price": 120,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/3_types_of_lentil.jpg?width=400"
+  },
+  {
+    "name": "Tea Powder",
+    "category": "Grocery",
+    "price": 110,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Colorful_Spices_and_Teas.jpg?width=400"
+  },
+  {
+    "name": "Coffee Powder",
+    "category": "Grocery",
+    "price": 150,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bags_of_coffee.jpg?width=400"
+  }
+]

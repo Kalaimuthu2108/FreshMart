@@ -1,0 +1,86 @@
+@import url("style.css");
+
+.register-box{
+    background-color: white;
+    width: 92%;
+    max-width: 430px;
+    text-align: center;
+    margin: 25px auto 35px;
+    padding: 30px 26px;
+    border-radius: 15px;
+    border: 1px solid #dce8dc;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.register-box h2{
+    color: #1b5e20;
+    font-size: 24px;
+    margin-top: 0;
+}
+
+.register-box label{
+    display: block;
+    width: 88%;
+    margin: 0 auto 6px;
+    text-align: left;
+    color: #1f2937;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.register-box input{
+    width: 88%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: 0.25s;
+}
+
+.register-box input:focus{
+    outline: none;
+    border-color: #2e7d32;
+}
+
+.register-box button{
+    width: 88%;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 22px;
+    padding: 11px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: 0.25s;
+}
+
+.register-box button:hover{
+    background-color: #1b5e20;
+}
+
+.register-box p{
+    color: #4b5563;
+    font-size: 15px;
+    margin: 18px 0 6px;
+}
+
+.register-box a{
+    text-decoration: none;
+    color: #2e7d32;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.register-box a:hover{
+    text-decoration: underline;
+}
+
+.error{
+    color: #d32f2f;
+    font-size: 14px;
+    display: block;
+    margin-top: 5px;
+}

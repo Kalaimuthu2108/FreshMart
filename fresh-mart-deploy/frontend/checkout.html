@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Mart - Checkout</title>
+    <link rel="stylesheet" href="checkout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        🛒 <span>Fresh Mart</span>
+    </a>
+
+    <div class="header-right">
+        <a href="wishlist.html" class="header-link">❤️ Wishlist</a>
+        <a href="cart.html" class="header-link">🛒 Cart</a>
+        <a href="profile.html" class="header-link">👤 Profile</a>
+        <a href="login.html" class="header-link">🔑 Login</a>
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="index.html#categories"><i class="fa-solid fa-list"></i> Categories</a>
+    <a href="cart.html" class="active"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+</nav>
+
+<main class="main-content">
+    <h1>🧾 Checkout</h1>
+    <h2>Enter your delivery details</h2>
+
+    <div class="checkout-box">
+        <label>Full Name</label><br>
+        <input type="text" id="name" placeholder="Enter your name">
+        <small id="name-error" class="error"></small>
+
+        <label>Phone Number</label><br>
+        <input type="tel" id="phone" placeholder="Enter your phone number">
+        <small id="phone-error" class="error"></small>
+
+        <label>Email</label><br>
+        <input type="email" id="email" placeholder="Enter your email">
+        <small id="email-error" class="error"></small>
+
+        <label>Delivery Address</label><br>
+        <textarea id="address" placeholder="Enter your address"></textarea>
+        <small id="address-error" class="error"></small>
+
+        <label>City</label><br>
+        <input type="text" id="city" placeholder="Enter your city">
+        <small id="city-error" class="error"></small>
+
+        <label>Pincode</label><br>
+        <input type="text" id="pincode" placeholder="Enter your pincode">
+        <small id="pincode-error" class="error"></small>
+
+        <h3>Payment Method</h3>
+
+        <input type="radio" id="cod" name="payment">
+        <label for="cod">Cash on Delivery</label><br><br>
+
+        <input type="radio" id="upi" name="payment" value="upi">
+        <label for="upi">UPI</label><br><br>
+
+        <input type="radio" id="card" name="payment" value="card">
+        <label for="card">Credit / Debit Card</label><br><br>
+
+        <small id="payment-error" class="error"></small>
+
+        <div id="upi-box" style="display:none;">
+            <h3>UPI Payment</h3>
+            <input type="text" placeholder="Enter UPI ID">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" width="150" alt="UPI QR Code">
+        </div>
+
+        <div id="card-box" style="display:none;">
+            <h3>Card Details</h3>
+            <input type="text" placeholder="Card Number">
+            <input type="text" placeholder="Card Holder Name">
+            <input type="text" placeholder="MM/YY">
+            <input type="password" placeholder="CVV">
+        </div>
+
+        <button id="place-order" class="place-btn">Place Order</button>
+        <a href="cart.html" class="back-btn">⬅ Back to Cart</a>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-box">
+        <div>
+            <h3>🛒 Fresh Mart</h3>
+            <p>Fresh • Healthy • Affordable</p>
+        </div>
+        <div>
+            <h3>📞 Contact</h3>
+            <p>+91 98765 43210</p>
+        </div>
+        <div>
+            <h3>📧 Email</h3>
+            <p>freshmart@gmail.com</p>
+        </div>
+        <div>
+            <h3>📍 Address</h3>
+            <p>Villupuram, Tamil Nadu</p>
+        </div>
+    </div>
+    <hr>
+    <p>© 2026 Fresh Mart. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

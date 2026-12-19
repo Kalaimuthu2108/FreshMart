@@ -1,0 +1,61 @@
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background-color:white;
+}
+
+h1{
+    text-align:center;
+    color:deeppink;
+    margin-top:30px;
+}
+
+#wishlist-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+    margin:40px;
+}
+
+.product-card{
+    width:200px;
+    background-color:lightgreen;
+    border-radius:15px;
+    padding:15px;
+    text-align:center;
+}
+
+.product-card img{
+    width:170px;
+    height:170px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.product-card h3{
+    color:deeppink;
+}
+
+.product-card p{
+    color:green;
+}
+
+.remove-btn{
+    background-color:hotpink;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.remove-btn:hover{
+    background-color:deeppink;
+}
+.home-btn{
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+}

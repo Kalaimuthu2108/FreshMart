@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Mart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        🛒 <span>Fresh Mart</span>
+    </a>
+
+    <div class="header-right">
+        <a href="wishlist.html" class="header-link">❤️ Wishlist</a>
+        <a href="cart.html" class="header-link">🛒 Cart</a>
+        <a href="profile.html" class="header-link">👤 Profile</a>
+        <a href="login.html" class="header-link">🔑 Login</a>
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="index.html" class="active"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="#categories"><i class="fa-solid fa-list"></i> Categories</a>
+    <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+</nav>
+
+<main class="main-content">
+    <h1>Fresh Mart Welcomes You!!</h1>
+    <p class="tagline">Fresh groceries delivered to your doorstep</p>
+
+    <img src="https://img.magnific.com/premium-vector/healthy-vegetarian-food-fruit-banner-template-design_8499-8996.jpg?semt=ais_hybrid&w=740&q=80" alt="FreshMart Banner" class="banner">
+
+    <div class="search-container">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+            type="text"
+            id="home-search"
+            class="search-box"
+            placeholder="Search fruits, vegetables, dairy, bakery, grocery...">
+    </div>
+
+    <section class="section">
+        <h2>🥳 Today's Offers 🥳</h2>
+        <hr>
+        <div class="offer-box">
+            <h3>🍎 20% OFF on Fresh Fruits</h3>
+            <p>Get fresh and healthy fruits at the best price.</p>
+            <a href="fruits.html" class="shop-btn">Shop Now</a>
+        </div>
+    </section>
+
+    <section class="section" id="categories">
+        <h2>Categories</h2>
+        <div class="categories">
+            <a href="fruits.html" class="category-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3HUZdVka1GyRO3gcbjPViA1K0Ndhu49O67nslPnemK60m9Modbsu1O0Y&s=10" alt="Fruits">
+                <h3>Fruits</h3>
+            </a>
+            <a href="vegetable.html" class="category-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3dfYDSu2EG5tu0lULbK1Hj5U8Ts_fYS4U9vEKZluYDg&s=10" alt="Vegetables">
+                <h3>Vegetables</h3>
+            </a>
+            <a href="dairy.html" class="category-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1Xeev2p6XXO5HTNVsegBo-cUe1dIg-AvdNUaToTfUGQ&s=10" alt="Dairy">
+                <h3>Dairy</h3>
+            </a>
+            <a href="bakery.html" class="category-card">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/065/703/794/small/a-variety-of-pastries-and-breads-are-arranged-on-a-white-surface-free-photo.jpeg" alt="Bakery">
+                <h3>Bakery</h3>
+            </a>
+            <a href="grocery.html" class="category-card">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/IndianGrocery_store.JPG?width=400" alt="Grocery">
+                <h3>Grocery</h3>
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Popular Products</h2>
+        <div class="products">
+            <div class="product-card">
+                <i class="fa-regular fa-heart wishlist-btn"></i>
+                <img src="https://img.magnific.com/free-photo/front-view-fresh-red-apples-dark-background-color-tree-mellow-ripe-vitamine-apple-pear-juice-food-diet_140725-158134.jpg?semt=ais_hybrid&w=740&q=80" alt="Apple">
+                <h3>Apple</h3>
+                <p>Price : ₹40 / kg</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <i class="fa-regular fa-heart wishlist-btn"></i>
+                <img src="https://img.magnific.com/free-vector/vector-ripe-yellow-banana-bunch-isolated-white-background_1284-45456.jpg?semt=ais_hybrid&w=740&q=80" alt="Banana">
+                <h3>Banana</h3>
+                <p>Price : ₹20 / dozen</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <i class="fa-regular fa-heart wishlist-btn"></i>
+                <img src="https://img.magnific.com/free-vector/realistic-vector-icon-illustration-dairy-farm-fresh-milk-splash-with-milk-jug-bottle-isola_134830-2399.jpg?semt=ais_hybrid&w=740&q=80" alt="Milk">
+                <h3>Milk</h3>
+                <p>Price : ₹35 / litre</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <i class="fa-regular fa-heart wishlist-btn"></i>
+                <img src="https://img.magnific.com/free-photo/side-view-wheat-bread_140725-9303.jpg?semt=ais_hybrid&w=740&q=80" alt="Bread">
+                <h3>Bread</h3>
+                <p>Price : ₹45</p>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Why Choose Fresh Mart?</h2>
+        <div class="why">
+            <div class="why-box">
+                <h3>🥬</h3>
+                <p>Fresh Quality Products</p>
+            </div>
+            <div class="why-box">
+                <h3>🚚</h3>
+                <p>Fast Delivery</p>
+            </div>
+            <div class="why-box">
+                <h3>💰</h3>
+                <p>Affordable Prices</p>
+            </div>
+            <div class="why-box">
+                <h3>🛒</h3>
+                <p>Easy Online Shopping</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="review-form">
+        <h2>Leave a Review</h2>
+        <input type="text" id="review-name" placeholder="Enter your name">
+        <select id="review-rating">
+            <option value="">Select Rating</option>
+            <option>⭐⭐⭐⭐⭐</option>
+            <option>⭐⭐⭐⭐</option>
+            <option>⭐⭐⭐</option>
+            <option>⭐⭐</option>
+            <option>⭐</option>
+        </select>
+        <textarea id="review-text" placeholder="Write your review"></textarea>
+        <button id="review-btn">Submit Review</button>
+    </section>
+
+    <h2 class="review-heading">⭐ Customer Reviews</h2>
+    <div id="review-list"></div>
+</main>
+
+<footer>
+    <div class="footer-box">
+        <div>
+            <h3>🛒 Fresh Mart</h3>
+            <p>Fresh • Healthy • Affordable</p>
+        </div>
+        <div>
+            <h3>📞 Contact</h3>
+            <p>+91 98765 43210</p>
+        </div>
+        <div>
+            <h3>📧 Email</h3>
+            <p>freshmart@gmail.com</p>
+        </div>
+        <div>
+            <h3>📍 Address</h3>
+            <p>Villupuram, Tamil Nadu</p>
+        </div>
+    </div>
+    <hr>
+    <p>© 2026 Fresh Mart. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="home-search.js"></script>
+</body>
+</html>

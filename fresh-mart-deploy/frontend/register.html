@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Mart - Sign Up</title>
+    <link rel="stylesheet" href="register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        🛒 <span>Fresh Mart</span>
+    </a>
+
+    <div class="header-right">
+        <a href="wishlist.html" class="header-link">❤️ Wishlist</a>
+        <a href="cart.html" class="header-link">🛒 Cart</a>
+        <a href="profile.html" class="header-link">👤 Profile</a>
+        <a href="login.html" class="header-link">🔑 Login</a>
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="index.html#categories"><i class="fa-solid fa-list"></i> Categories</a>
+    <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+    <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+</nav>
+
+<main class="main-content">
+    <h1>📝 Create Account</h1>
+
+    <div class="register-box">
+        <h2>Register</h2>
+
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Enter your name">
+        <small id="reg-name-error" class="error"></small><br>
+
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="Enter your email">
+        <small id="reg-email-error" class="error"></small><br>
+
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="Enter your password">
+        <small id="reg-password-error" class="error"></small><br>
+
+        <label>Confirm Password</label>
+        <input type="password" id="reg-confirm" placeholder="Confirm your password">
+        <small id="reg-confirm-error" class="error"></small><br>
+
+        <button id="register-btn">Register</button>
+
+        <p>Already have an account?</p>
+        <a href="login.html">Login</a>
+    </div>
+
+    <div class="center-btn">
+        <a href="index.html" class="home-btn">🏠 Back to Home</a>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-box">
+        <div>
+            <h3>🛒 Fresh Mart</h3>
+            <p>Fresh • Healthy • Affordable</p>
+        </div>
+        <div>
+            <h3>📞 Contact</h3>
+            <p>+91 98765 43210</p>
+        </div>
+        <div>
+            <h3>📧 Email</h3>
+            <p>freshmart@gmail.com</p>
+        </div>
+        <div>
+            <h3>📍 Address</h3>
+            <p>Villupuram, Tamil Nadu</p>
+        </div>
+    </div>
+    <hr>
+    <p>© 2026 Fresh Mart. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

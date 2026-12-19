@@ -1,0 +1,117 @@
+@import url("style.css");
+
+.checkout-box{
+    background-color: white;
+    width: 92%;
+    max-width: 480px;
+    margin: 20px auto 40px;
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid #dce8dc;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.checkout-box label{
+    color: #1f2937;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.checkout-box input,
+.checkout-box textarea{
+    width: 100%;
+    padding: 11px 12px;
+    margin-top: 6px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: 0.25s;
+}
+
+.checkout-box input:focus,
+.checkout-box textarea:focus{
+    outline: none;
+    border-color: #2e7d32;
+}
+
+.checkout-box textarea{
+    height: 85px;
+    resize: none;
+}
+
+.checkout-box h3{
+    color: #1b5e20;
+    text-align: left;
+    margin: 15px 0 12px;
+}
+
+.place-btn{
+    display: inline-block;
+    background-color: #2e7d32;
+    color: white;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 22px;
+    margin-top: 15px;
+    margin-right: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.place-btn:hover{
+    background-color: #1b5e20;
+}
+
+.error{
+    color: #d32f2f;
+    font-size: 14px;
+    display: block;
+    margin-top: 4px;
+    margin-bottom: 10px;
+}
+
+/* Payment Section */
+
+#upi-box,
+#card-box{
+    display: none;
+    margin-top: 15px;
+    padding: 16px;
+    background-color: #f4f8f4;
+    border: 1px solid #a5d6a7;
+    border-radius: 10px;
+}
+
+#upi-box h3,
+#card-box h3{
+    color: #1b5e20;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+#upi-box input,
+#card-box input{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#upi-box img{
+    width: 170px;
+    height: 170px;
+    display: block;
+    margin: 10px auto;
+    border-radius: 10px;
+}
+
+.checkout-box input[type="radio"]{
+    width: auto;
+    cursor: pointer;
+    margin-right: 8px;
+    accent-color: #2e7d32;
+}

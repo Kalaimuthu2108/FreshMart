@@ -1,0 +1,142 @@
+@import url("style.css");
+
+.cart-container{
+    width: 92%;
+    max-width: 850px;
+    margin: 10px auto;
+}
+
+.cart-item{
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 16px 0;
+    border: 1px solid #dce8dc;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    transition: 0.25s;
+}
+
+.cart-item:hover{
+    border-color: #81c784;
+}
+
+.cart-item img{
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.details{
+    flex: 1;
+    margin-left: 22px;
+}
+
+.details h3{
+    color: #1f2937;
+    font-size: 18px;
+    text-align: left;
+    margin: 0 0 6px;
+}
+
+.details p{
+    color: #4b5563;
+    font-size: 15px;
+    text-align: left;
+    margin: 5px 0;
+}
+
+.quantity-box{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.minus-btn,
+.plus-btn{
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    padding: 6px 13px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.minus-btn:hover,
+.plus-btn:hover{
+    background-color: #1b5e20;
+}
+
+.quantity-box span{
+    font-weight: bold;
+    font-size: 16px;
+    min-width: 20px;
+    text-align: center;
+}
+
+.summary{
+    background-color: white;
+    width: 92%;
+    max-width: 440px;
+    margin: 25px auto 40px;
+    text-align: center;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid #dce8dc;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+}
+
+.summary h3{
+    color: #1b5e20;
+    font-size: 20px;
+    margin: 0 0 18px;
+}
+
+.summary .back-btn{
+    margin: 8px 6px;
+}
+
+.checkout-btn{
+    display: inline-block;
+    text-decoration: none;
+    background-color: #ef6c00;
+    color: white;
+    padding: 10px 22px;
+    margin: 8px 6px;
+    border-radius: 22px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.checkout-btn:hover{
+    background-color: #e65100;
+}
+
+@media (max-width: 600px){
+    .cart-item{
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .details{
+        margin-left: 0;
+    }
+
+    .details h3,
+    .details p{
+        text-align: center;
+    }
+
+    .quantity-box{
+        justify-content: center;
+    }
+}

@@ -1,0 +1,24 @@
+@import url("style.css");
+
+.success-box{
+    background-color: white;
+    width: 92%;
+    max-width: 460px;
+    text-align: center;
+    margin: 50px auto;
+    padding: 36px 28px;
+    border-radius: 15px;
+    border: 1px solid #a5d6a7;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.success-box h1{
+    color: #1b5e20;
+    font-size: 28px;
+    margin-top: 0;
+}
+
+.success-box p{
+    color: #374151;
+    font-size: 17px;
+}

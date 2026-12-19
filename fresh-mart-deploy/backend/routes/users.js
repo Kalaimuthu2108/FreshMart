@@ -1,6 +1,7 @@
 const express = require('express');
 const crypto = require('crypto');
 const User = require('../models/User');
+const Product = require('../models/Product');
 const Order = require('../models/Order');
 const { startSession, getUserId, endSession } = require('../session');
 const router = express.Router();
@@ -69,4 +70,89 @@ router.post('/logout', (req, res) => {
   endSession(req, res);
   res.json({ message: 'Logged out.' });
 });
+// Signed-in users keep their cart in MongoDB.
+function cartForWebsite(user) {
+  return (user.cart || []).filter(item => item.product).map(item => {
+    const product = item.product;
+    return {
+      productId: product._id,
+      name: product.name,
+      price: 'Price : ₹' + product.price + (item.unit ? ' / ' + item.unit : ''),
+      image: product.image || '',
+      quantity: item.quantity
+    };
+  });
+}
+
+router.get('/cart', async (req, res) => {
+  const userId = getUserId(req);
+  if (!userId) return res.status(401).json({ message: 'Please log in again.' });
+  try {
+    const user = await User.findById(userId).select('cart').populate('cart.product', 'name price image');
+    if (!user) return res.status(401).json({ message: 'Please log in again.' });
+    res.json(cartForWebsite(user));
+  } catch (error) {
+    res.status(500).json({ message: 'Could not load cart.' });
+  }
+});
+
+router.post('/cart', async (req, res) => {
+  const userId = getUserId(req);
+  if (!userId) return res.status(401).json({ message: 'Please log in again.' });
+  try {
+    const items = req.body.items;
+    if (!Array.isArray(items) || items.length > 100) {
+      return res.status(400).json({ message: 'Invalid cart.' });
+    }
+    const cart = [];
+    const seen = new Set();
+    const units = ['', 'kg', 'dozen', 'litre', 'cup', 'pack', 'piece', 'packet'];
+    for (const item of items) {
+      if (!item || typeof item.product !== 'string' || !/^[a-f0-9]{24}$/i.test(item.product) ||
+          !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 999 ||
+          seen.has(item.product) || !await Product.exists({ _id: item.product })) {
+        return res.status(400).json({ message: 'Invalid cart item.' });
+      }
+      seen.add(item.product);
+      const unit = String(item.unit || '').toLowerCase();
+      cart.push({ product: item.product, quantity: item.quantity, unit: units.includes(unit) ? unit : '' });
+    }
+    const user = await User.findByIdAndUpdate(userId, { cart: cart }, { new: true })
+      .select('cart').populate('cart.product', 'name price image');
+    if (!user) return res.status(401).json({ message: 'Please log in again.' });
+    res.json(cartForWebsite(user));
+  } catch (error) {
+    res.status(400).json({ message: 'Could not save cart.' });
+  }
+});
+// Read and save the budget for the signed-in user.
+router.get('/budget', async (req, res) => {
+  const userId = getUserId(req);
+  if (!userId) return res.status(401).json({ message: 'Please log in again.' });
+  try {
+    const user = await User.findById(userId).select('shoppingBudget');
+    if (!user) return res.status(401).json({ message: 'Please log in again.' });
+    res.json({ budget: user.shoppingBudget ?? null });
+  } catch (error) {
+    res.status(500).json({ message: 'Could not load budget.' });
+  }
+});
+
+router.post('/budget', async (req, res) => {
+  const userId = getUserId(req);
+  if (!userId) return res.status(401).json({ message: 'Please log in again.' });
+  const budget = req.body?.budget;
+  if (typeof budget !== 'number' || !Number.isFinite(budget) || budget < 0.01) {
+    return res.status(400).json({ message: 'Enter a positive budget.' });
+  }
+  try {
+    const user = await User.findByIdAndUpdate(userId, { shoppingBudget: budget },
+      { new: true, runValidators: true }).select('shoppingBudget');
+    if (!user) return res.status(401).json({ message: 'Please log in again.' });
+    res.json({ budget: user.shoppingBudget });
+  } catch (error) {
+    res.status(400).json({ message: 'Could not save budget.' });
+  }
+});
+
 module.exports = router;

@@ -41,6 +41,106 @@ async function loadProductPrices() {
 }
 loadProductPrices();
 
+// Keep a guest cart in the browser. Signed-in carts are saved in MongoDB.
+async function readCart() {
+    if (localStorage.getItem("loggedInUser")) {
+        const cart = await api("/users/cart");
+        localStorage.setItem("cart", JSON.stringify(cart));
+        return cart;
+    }
+    return JSON.parse(localStorage.getItem("cart")) || [];
+}
+
+async function saveCart(cart) {
+    if (localStorage.getItem("loggedInUser")) {
+        const items = [];
+        for (const item of cart) {
+            const product = item.productId ? null : await findProduct(item.name);
+            const id = item.productId || product?._id;
+            if (!id) throw new Error("Product not found: " + item.name);
+            const unit = (item.price.split("/")[1] || "").trim();
+            items.push({ product: id, quantity: item.quantity, unit: unit });
+        }
+        cart = await api("/users/cart", { items: items });
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function escapeCartText(value) {
+    return String(value || "").replace(/[&<>"']/g, function(char) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+    });
+}
+
+// Compare the cart total with the signed-in user's saved budget.
+async function setupBudget(total) {
+    const grandTotal = document.getElementById("grand-total");
+    if (!grandTotal || !localStorage.getItem("loggedInUser")) return;
+
+    const box = document.createElement("div");
+    const label = document.createElement("label");
+    label.htmlFor = "shopping-budget";
+    label.textContent = "Shopping budget";
+    const input = document.createElement("input");
+    input.id = "shopping-budget";
+    input.type = "number";
+    input.min = "0.01";
+    input.step = "0.01";
+    input.placeholder = "Enter amount in INR";
+    const save = document.createElement("button");
+    save.type = "button";
+    save.textContent = "Save Budget";
+    const message = document.createElement("p");
+    message.setAttribute("aria-live", "polite");
+    box.append(label, input, save, message);
+    grandTotal.after(box);
+
+    const money = new Intl.NumberFormat("en-IN", {
+        style: "currency", currency: "INR",
+        minimumFractionDigits: 0, maximumFractionDigits: 2
+    });
+    function showComparison(budget) {
+        if (budget === null) {
+            message.textContent = "Set a budget to compare it with your cart total.";
+        } else if (Number(total.toFixed(2)) > budget) {
+            message.textContent = "\u26a0\ufe0f Budget Exceeded! Your budget is " +
+                money.format(budget) + ". Cart total is " + money.format(total) + ".";
+        } else {
+            message.textContent = "\u2705 You are within your shopping budget.";
+        }
+    }
+
+    save.disabled = true;
+    try {
+        const result = await api("/users/budget");
+        input.value = result.budget === null ? "" : String(result.budget);
+        showComparison(result.budget);
+    } catch (error) {
+        message.textContent = error.message;
+    } finally {
+        save.disabled = false;
+    }
+
+    save.onclick = async function() {
+        const budget = Number(input.value);
+        if (!input.value || !Number.isFinite(budget) || budget < 0.01) {
+            message.textContent = "Enter a positive budget.";
+            return;
+        }
+        save.disabled = true;
+        try {
+            const result = await api("/users/budget", { budget: budget });
+            input.value = String(result.budget);
+            showComparison(result.budget);
+        } catch (error) {
+            message.textContent = error.message;
+        } finally {
+            save.disabled = false;
+        }
+    };
+}
+
+
 let buttons = document.querySelectorAll(".cart-btn");
 buttons.forEach(function(button) {
     button.onclick = async function() {
@@ -48,22 +148,19 @@ buttons.forEach(function(button) {
             const card = button.parentElement;
             const name = card.querySelector("h3").innerText;
             const product = await findProduct(name);
-            if (!product) throw new Error("Product missing. Run npm run seed in the backend.");
-            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            if (!product) throw new Error("Product missing from the database.");
+            const cart = await readCart();
             const found = cart.find(function(item) { return item.name === name; });
             if (found) {
                 found.quantity++;
                 found.productId = product._id;
             } else {
                 cart.push({
-                    name: name,
-                    price: card.querySelector("p").innerText,
-                    image: card.querySelector("img").src,
-                    quantity: 1,
-                    productId: product._id
+                    name: name, price: card.querySelector("p").innerText,
+                    image: card.querySelector("img").src, quantity: 1, productId: product._id
                 });
             }
-            localStorage.setItem("cart", JSON.stringify(cart));
+            await saveCart(cart);
             window.location.href = "cart.html";
         } catch (error) {
             alert(error.message);
@@ -72,119 +169,54 @@ buttons.forEach(function(button) {
 });
 
 let container = document.getElementById("cart-container");
-
 if (container) {
-
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-    let total = 0;
-
-    cart.forEach(function(item,index) {
-
-        let price = parseInt(item.price.match(/\d+/)[0]);
-
-let itemTotal = price * item.quantity;
-
-total += itemTotal;
-
-        container.innerHTML += `
+    (async function() {
+        const cart = await readCart();
+        let total = 0;
+        cart.forEach(function(item, index) {
+            const price = Number((item.price.match(/₹\s*([\d.]+)/) || [0, 0])[1]);
+            const itemTotal = price * item.quantity;
+            total += itemTotal;
+            container.innerHTML += `
 <div class="cart-item">
-
-<img src="${item.image}" width="120">
-
+<img src="${escapeCartText(item.image)}" width="120">
 <div class="details">
-<h3>${item.name}</h3>
-<p>${item.price}</p>
-
+<h3>${escapeCartText(item.name)}</h3>
+<p>${escapeCartText(item.price)}</p>
 <div class="quantity-box">
 <button class="minus-btn" data-index="${index}">-</button>
-
 <span>${item.quantity}</span>
-
 <button class="plus-btn" data-index="${index}">+</button>
 </div>
-
 <p>Total : ₹${itemTotal}</p>
-
 </div>
-
 <button class="remove-btn" data-index="${index}">Remove</button>
-
-</div>
-`;
-
-    });
-
-    document.getElementById("grand-total").innerText =
-    "Grand Total : ₹" + total;
-    let removeButtons = document.querySelectorAll(".remove-btn");
-
-removeButtons.forEach(function(button){
-
-    button.onclick = function(){
-
-        let index = button.dataset.index;
-
-        let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-        cart.splice(index, 1);
-
-        localStorage.setItem("cart", JSON.stringify(cart));
-
-        location.reload();
-
-    };
-
-});
-let plusButtons = document.querySelectorAll(".plus-btn");
-
-plusButtons.forEach(function(button){
-
-    button.onclick = function(){
-
-        let index = button.dataset.index;
-
-        let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-        cart[index].quantity++;
-
-        localStorage.setItem("cart", JSON.stringify(cart));
-
-        location.reload();
-
-    };
-
-});
-let minusButtons = document.querySelectorAll(".minus-btn");
-
-minusButtons.forEach(function(button){
-
-    button.onclick = function(){
-
-        let index = button.dataset.index;
-
-        let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-        if(cart[index].quantity > 1){
-
-            cart[index].quantity--;
-
+</div>`;
+        });
+        document.getElementById("grand-total").innerText = "Grand Total : ₹" + total;
+        setupBudget(total);
+        async function updateItem(index, action) {
+            try {
+                const current = await readCart();
+                if (!current[index]) throw new Error("Cart changed. Refresh the page.");
+                if (action === "remove") current.splice(index, 1);
+                if (action === "plus") current[index].quantity++;
+                if (action === "minus") {
+                    if (current[index].quantity > 1) current[index].quantity--;
+                    else current.splice(index, 1);
+                }
+                await saveCart(current);
+                location.reload();
+            } catch (error) { alert(error.message); }
         }
-        else{
-
-            cart.splice(index,1);
-
+        for (const action of ["remove", "plus", "minus"]) {
+            container.querySelectorAll("." + action + "-btn").forEach(function(button) {
+                button.onclick = function() { updateItem(Number(button.dataset.index), action); };
+            });
         }
-
-        localStorage.setItem("cart", JSON.stringify(cart));
-
-        location.reload();
-
-    };
-
-});
-
+    })().catch(function(error) { alert(error.message); });
 }
+
 let search = document.getElementById("search");
 
 if(search){
@@ -273,7 +305,7 @@ if (placeOrder) {
 
         if (valid) {
             try {
-                const cart = JSON.parse(localStorage.getItem("cart")) || [];
+                const cart = await readCart();
                 if (!cart.length) throw new Error("Your cart is empty.");
                 const items = [];
                 for (const item of cart) {
@@ -341,10 +373,14 @@ if (loginBtn) {
         document.getElementById("login-password-error").innerText = password ? "" : "Please enter your password";
         if (!email || !password) return;
         try {
+            const guestCart = localStorage.getItem("loggedInUser") ? [] : (JSON.parse(localStorage.getItem("cart")) || []);
             const user = await api("/users/login", { email: email, password: password });
             localStorage.setItem("loggedInUser", JSON.stringify({
                 id: user.id, name: user.name, email: user.email
             }));
+            const savedCart = await api("/users/cart");
+            if (!savedCart.length && guestCart.length) await saveCart(guestCart);
+            else localStorage.setItem("cart", JSON.stringify(savedCart));
             alert("Login successful! Welcome " + user.name);
             window.location.href = "index.html";
         } catch (error) {
@@ -466,7 +502,7 @@ if (wishlistContainer) {
 }
 document.addEventListener("click", function(e){
 
-    if(e.target.classList.contains("remove-btn")){
+    if(e.target.classList.contains("remove-btn") && wishlistContainer){
 
         let index = e.target.dataset.index;
 
@@ -569,6 +605,7 @@ if (logout) {
         try {
             await api("/users/logout", {});
             localStorage.removeItem("loggedInUser");
+            localStorage.removeItem("cart");
             window.location.href = "login.html";
         } catch (error) {
             alert(error.message);
@@ -603,7 +640,11 @@ async function loadProfile() {
             list.className = "profile-order-ids";
             profile.orders.forEach(function(order) {
                 const line = document.createElement("p");
-                line.textContent = "Order ID: " + order.id;
+                line.textContent = "Order ID: " + order.id + " ";
+                const link = document.createElement("a");
+                link.href = "track-order.html?id=" + encodeURIComponent(order.id);
+                link.textContent = "Track";
+                line.appendChild(link);
                 list.appendChild(line);
             });
             card.querySelector(".track-btn").before(list);
@@ -616,15 +657,57 @@ loadProfile();
 
 const trackBtn = document.getElementById("track-btn");
 if (trackBtn) {
-    trackBtn.onclick = async function() {
-        const id = document.getElementById("order-id").value.trim();
-        const result = document.getElementById("tracking-result");
-        if (!id) { result.textContent = "Enter an order ID."; return; }
+    const input = document.getElementById("order-id");
+    const result = document.getElementById("tracking-result");
+    const stages = ["Received", "Preparing", "Shipped", "Delivered"];
+
+    async function trackOrder() {
+        const id = input.value.trim();
+        result.textContent = "";
+        if (!id) {
+            result.textContent = "Enter an order ID.";
+            return;
+        }
+        result.textContent = "Checking order...";
         try {
             const order = await api("/orders/" + encodeURIComponent(id));
-            result.textContent = "Status: " + order.status;
+            result.textContent = "";
+            const status = document.createElement("p");
+            status.textContent = "Current status: " + order.status;
+            result.appendChild(status);
+
+            if (order.createdAt) {
+                const date = new Date(order.createdAt);
+                if (!Number.isNaN(date.getTime())) {
+                    const placed = document.createElement("p");
+                    placed.textContent = "Order date: " + date.toLocaleDateString();
+                    result.appendChild(placed);
+                }
+            }
+
+            const current = stages.findIndex(function(stage) {
+                return stage.toLowerCase() === String(order.status).toLowerCase();
+            });
+            if (current >= 0) {
+                const progress = document.createElement("ol");
+                stages.forEach(function(stage, index) {
+                    const step = document.createElement("li");
+                    const state = index < current ? "Completed" : index === current ? "Current" : "Pending";
+                    step.textContent = stage + " — " + state;
+                    if (index === current) step.setAttribute("aria-current", "step");
+                    progress.appendChild(step);
+                });
+                result.appendChild(progress);
+            }
         } catch (error) {
             result.textContent = error.message;
         }
-    };
+    }
+
+    trackBtn.onclick = trackOrder;
+    const orderId = new URLSearchParams(window.location.search).get("id");
+    if (orderId) {
+        input.value = orderId;
+        trackOrder();
+    }
 }
